@@ -21,6 +21,13 @@ jobs:
       - name: Set up Python
         run: uv python install
 
+      - name: Run offline tests
+        env:
+          PYTHONPATH: src
+        run: |
+          uv sync --frozen --no-install-project
+          uv run --no-sync python -m unittest discover -s tests
+
       - name: Build package
         run: uv build  # 生成构建产物到dist目录
 

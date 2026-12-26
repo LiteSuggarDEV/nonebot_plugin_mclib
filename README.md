@@ -45,5 +45,7 @@ plugins = ["nonebot_plugin_mclib"]
 
 ## 指令-MC 服务器
 
-- `/mc_java <服务器地址/服务器地址:端口>` 获取 Java 版服务器信息（支持 SRV 解析）
-- `/mc_bedrock <服务器地址/服务器地址:端口>` 获取 Bedrock 版服务器信息
+- `/mc_java <服务器地址/服务器地址:端口>` 获取 Java 版服务器信息（省略端口时自动查询 SRV，无记录时使用 25565）
+- `/mc_bedrock <服务器地址/服务器地址:端口>` 获取 Bedrock 版服务器信息（别名 `/mc_be`，默认端口 19132）
+
+示例：`/mc_java play.example.com`、`/mc_be play.example.com:19133`。IPv6 地址请加方括号，例如 `/mc_java [2001:db8::1]:25565`。
